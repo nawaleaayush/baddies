@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baddies</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+
+  <!-- 1. CREATE -->
+  <section id="create" class="card hidden">
+    <h1>Ask away.</h1>
+    <p class="sub">Write your question, get a link, send it. The "No" button won't cooperate.</p>
+
+    <label for="to">Their name</label>
+    <input id="to" maxlength="30" placeholder="e.g. Riya">
+
+    <label for="from">Your name (optional)</label>
+    <input id="from" maxlength="30" placeholder="e.g. Aman">
+
+    <label>Pick a starter</label>
+    <div class="chips">
+      <button type="button" class="chip" data-q="Will you be my Valentine?">Valentine</button>
+      <button type="button" class="chip" data-q="Will you come to my birthday party?">Birthday</button>
+      <button type="button" class="chip" data-q="Will you be my best friend forever?">Best friend</button>
+      <button type="button" class="chip" data-q="Will you forgive me?">Sorry</button>
+    </div>
+
+    <label for="q">Your question</label>
+    <input id="q" maxlength="80" value="Will you go out with me?">
+
+    <div class="row">
+      <div><label for="y">Yes button</label><input id="y" maxlength="20" value="Yes!"></div>
+      <div><label for="n">No button</label><input id="n" maxlength="20" value="No"></div>
+    </div>
+
+    <button id="make" class="btn full">Create my link</button>
+
+    <div id="result" class="hidden">
+      <label for="link">Your link</label>
+      <div class="linkbox">
+        <input id="link" readonly>
+        <button id="copy" class="btn">Copy</button>
+      </div>
+      <a id="wa" target="_blank" rel="noopener">
+        <button class="btn ghost full" type="button">Send on WhatsApp</button>
+      </a>
+      <button id="preview" class="btn ghost full" type="button">Preview it</button>
+    </div>
+  </section>
+
+  <!-- 2. ASK -->
+  <section id="ask" class="card hidden">
+    <p class="sub" id="dear"></p>
+    <h1 id="askText"></h1>
+    <div class="choices">
+      <button id="yesBtn" class="btn"></button>
+      <button id="noBtn" class="btn"></button>
+    </div>
+  </section>
+
+  <!-- 3. DONE -->
+  <section id="done" class="card hidden">
+    <h1>It's a yes.</h1>
+    <p class="sub">Here's your official slip.</p>
+
+    <div id="slip">
+      <h2>ANSWER SLIP</h2>
+      <div><span>To</span><span id="sTo"></span></div>
+      <div><span>From</span><span id="sFrom"></span></div>
+      <div><span>Question</span><span id="sQ"></span></div>
+      <div><span>Answer</span><span id="sA"></span></div>
+      <div><span>"No" dodges</span><span id="sN"></span></div>
+      <div><span>Date</span><span id="sD"></span></div>
+      <span class="stamp" id="sV"></span>
+    </div>
+
+    <button id="save" class="btn ghost">Save slip as image</button>
+
+    <label for="reply">Write back (optional)</label>
+    <textarea id="reply" rows="3" maxlength="300" placeholder="Say something nice…"></textarea>
+    <button id="send" class="btn full">Send my answer</button>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

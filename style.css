@@ -1,0 +1,206 @@
+:root{
+  --lilac:#C9B8FF;
+  --ink:#1A1330;
+  --lime:#D4FF4F;
+  --paper:#FFFFFF;
+  --muted:#5b5275;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:var(--lilac);
+  color:var(--ink);
+  font-family:'DM Sans', system-ui, sans-serif;
+}
+
+.hidden{ display:none !important; }
+
+/* Card */
+.card{
+  width:min(460px, 100%);
+  background:var(--paper);
+  border:3px solid var(--ink);
+  border-radius:20px;
+  box-shadow:8px 8px 0 var(--ink);
+  padding:28px;
+}
+
+h1{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-weight:800;
+  font-size:2rem;
+  line-height:1.1;
+  margin:0 0 6px;
+}
+
+p.sub{ margin:0 0 20px; color:var(--muted); }
+
+/* Form */
+label{ display:block; font-weight:700; font-size:.9rem; margin:14px 0 6px; }
+
+input, textarea{
+  width:100%;
+  padding:11px 12px;
+  font:inherit;
+  color:var(--ink);
+  border:2px solid var(--ink);
+  border-radius:10px;
+  background:#fff;
+}
+
+input:focus-visible, textarea:focus-visible, button:focus-visible{
+  outline:3px solid var(--ink);
+  outline-offset:3px;
+}
+
+.row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
+
+button{ font:inherit; cursor:pointer; }
+
+.chip{
+  padding:6px 12px;
+  border:2px solid var(--ink);
+  border-radius:99px;
+  background:#fff;
+  font-weight:500;
+}
+.chip:hover{ background:var(--lilac); }
+
+/* Buttons */
+.btn{
+  padding:13px 22px;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  font-weight:700;
+  background:var(--lime);
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .1s, box-shadow .1s;
+}
+.btn:active{ transform:translate(3px, 3px); box-shadow:1px 1px 0 var(--ink); }
+.btn.ghost{ background:#fff; }
+.btn.full{ width:100%; margin-top:20px; }
+
+/* Link box */
+.linkbox{ display:flex; gap:8px; margin-top:8px; }
+.linkbox input{ flex:1; min-width:0; }
+.linkbox .btn{ padding:10px 14px; box-shadow:3px 3px 0 var(--ink); }
+
+/* Ask screen */
+#askText{ font-size:1.9rem; margin:6px 0 28px; }
+.choices{ display:flex; gap:16px; align-items:center; min-height:64px; }
+
+#noBtn{
+  background:#fff;
+  z-index:5;
+  transition:left .18s ease, top .18s ease;
+}
+#noBtn.flying{ position:fixed; }
+
+/* Answer slip */
+#slip{
+  background:#fffdf4;
+  border:2px dashed var(--ink);
+  border-radius:6px;
+  padding:18px;
+  margin:16px 0;
+  font-family:ui-monospace, Menlo, monospace;
+  font-size:.9rem;
+}
+#slip h2{
+  font-family:'Bricolage Grotesque', sans-serif;
+  margin:0 0 10px;
+  font-size:1.2rem;
+}
+#slip div{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:4px 0;
+  border-bottom:1px dotted #bbb;
+}
+#slip div span:last-child{ text-align:right; font-weight:700; }
+
+.stamp{
+  display:inline-block;
+  margin-top:12px;
+  padding:4px 10px;
+  border:3px solid var(--ink);
+  transform:rotate(-4deg);
+  font-weight:700;
+  border-radius:6px;
+}
+
+/* Respect users who turn off animations */
+@media (prefers-reduced-motion: reduce){
+  #noBtn{ transition:none; }
+}
+/* Floating hearts background */
+body{
+  background:linear-gradient(160deg, #C9B8FF 0%, #FFC6DD 100%);
+  overflow:hidden;               /* hearts never cause scrollbars */
+}
+
+main{ position:relative; z-index:1; }   /* card stays above the hearts */
+
+#hearts{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;           /* hearts can't block clicks */
+  overflow:hidden;
+}
+
+.heart{
+  position:absolute;
+  bottom:-60px;
+  width:var(--size);
+  height:var(--size);
+  opacity:0;
+  animation:floatUp var(--dur) linear forwards;
+}
+
+.heart svg{
+  width:100%;
+  height:100%;
+  fill:var(--color);
+  animation:sway var(--sway) ease-in-out infinite alternate;
+}
+
+@keyframes floatUp{
+  0%   { transform:translateY(0) rotate(0deg);       opacity:0; }
+  10%  { opacity:var(--alpha); }
+  90%  { opacity:var(--alpha); }
+  100% { transform:translateY(-115vh) rotate(25deg); opacity:0; }
+}
+
+@keyframes sway{
+  from{ transform:translateX(-18px); }
+  to  { transform:translateX(18px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #hearts{ display:none; }
+}
+html {
+  min-height: 100%;
+  background-color: #d8b4fe; /* Match your page background */
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+  background: transparent;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
